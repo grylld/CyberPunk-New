@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+  --color-primary: #000000;
+  --color-primary-foreground: #ffffff;
+  --color-muted: rgba(255, 255, 255, 0.4);
+
+  --font-display: 'Arial Black', Gadget, sans-serif;
+  --font-sans: 'Courier New', Courier, monospace;
+}
+
+@layer base {
+  * {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .nav-btn {
+    @apply bg-primary rounded-full flex items-center justify-center border border-primary-foreground/10 shadow-[0_0_20px_rgba(255,255,255,0.05)];
+  }
+  
+  .pill-container {
+    @apply bg-primary rounded-full border border-primary-foreground/10 px-4 flex items-center gap-4;
+  }
+  
+  .pin-line {
+    @apply h-[1px] bg-primary-foreground/40;
+  }
+  
+  .pin-circle {
+    @apply border-2 border-primary-foreground/60 rounded-full;
+  }
+
+  .font-display {
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+  }
+}
